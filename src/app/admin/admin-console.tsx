@@ -57,7 +57,7 @@ export function AdminConsole() {
   const [loading, setLoading] = useState(false);
 
   const loadShops = useCallback(async () => {
-    const { data, error } = await supabase.from("shops").select("id,name,slug,owner_email,active").order("name");
+    const { data, error } = await supabase.rpc("admin_list_shops");
     if (error) { setMessage(error.message); return; }
     setShops(data ?? []);
     if (!shopId && data && data.length > 0) setShopId(data[0].id);

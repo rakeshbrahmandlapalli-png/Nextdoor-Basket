@@ -1,5 +1,12 @@
 # Changelog
 
+## Owner email access
+
+- Visitors and ordinary signed-in users can no longer read `shops.owner_email`. The storefront, order emails and shop registration are unchanged.
+- The founder console now loads its shop list through the founder-only `admin_list_shops()` function.
+- Two migrations, in this order: `20270101083000` before the new app version goes live, `20270101084500` after it.
+- Added `supabase/tests/owner_email_privacy.sql`.
+
 ## Next.js security update
 
 - Updated `next` and `eslint-config-next` from `16.3.3` to `16.5.3`, which also brings the image library `sharp` from `0.35.4` to `0.35.6`. This clears every `next` and `sharp` advisory in `npm audit`. No application code changed.
