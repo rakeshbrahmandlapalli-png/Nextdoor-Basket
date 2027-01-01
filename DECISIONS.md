@@ -1,5 +1,15 @@
 # Decisions
 
+## MCP server for AI assistants
+
+- **Baskets, not orders:** the first version stops at a prepared basket. Checkout stays on the shop's page, so consent to the Terms, the phone number and the address are never handled by an assistant. Ordering can follow once a real shop is live and customers can sign in.
+- **No sign-in:** the tools return only what an anonymous visitor can already read, using the same public key and row-level security. Any future tool that writes or reads personal data needs authentication first.
+- **No rate limit of its own:** the endpoint exposes nothing new, but it is an easy address to call in a loop. Add a Vercel firewall rule for `/api/mcp` before promoting it.
+- **The basket lives in the link:** nothing is stored on the server. The link holds product IDs and quantities, never prices, and a linked basket replaces the one saved in that tab so the customer sees what the assistant showed.
+- **Totals are estimates:** the tool adds up catalogue prices the way the storefront does. `place_order` still decides the real total.
+- **SDK only:** the official `@modelcontextprotocol/server` package serves current and older clients from one route without sessions, so no adapter or Redis is needed.
+- **Before listing in a directory:** ChatGPT's rules reject demo apps and tobacco products, and a neighbourhood shop may well stock tobacco. Products have no "restricted" flag yet, so add one before a listing.
+
 ## Step 7, 9, 10, 11
 
 - **Service worker caches only public, non-sensitive reads.** It checks

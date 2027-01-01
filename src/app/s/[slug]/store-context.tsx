@@ -3,8 +3,9 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { aisleAccent, deriveCollections, slugify, type Accent, type Collection } from "@/lib/collections";
+import { MAX_QTY, type BasketLine } from "@/lib/basket-link";
+import { copy } from "@/lib/copy";
 import { storefrontColour } from "@/lib/store-brand";
-import { MAX_QTY } from "./quantity-controls";
 import type { Category, Product, Shop } from "./page";
 
 /** A screen layered over the home page. Encoded in the URL so back, reload and links work. */
@@ -104,12 +105,15 @@ export function StoreProvider({
   categories,
   products,
   initialSource,
+  linkedBasket,
   children,
 }: {
   shop: Shop;
   categories: Category[];
   products: Product[];
   initialSource: string | null;
+  /** A basket carried in the link that opened the page; it replaces the saved one. */
+  linkedBasket: BasketLine[] | null;
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
@@ -189,12 +193,19 @@ export function StoreProvider({
     }
   }, [initialSource, shop.slug]);
 
+  const [notice, setNotice] = useState("");
+
   // Basket survives reloads and back/forward within the session.
   const [quantities, setQuantities] = useState<Quantities>({});
   const loaded = useRef(false);
   useEffect(() => {
+    // Once only: a second run would read storage before the restored basket has been written back to it.
+    if (loaded.current) return;
+    loaded.current = true;
     try {
-      const saved = JSON.parse(sessionStorage.getItem(`stl-cart:${shop.slug}`) ?? "{}") as Record<string, unknown>;
+      const saved: Record<string, unknown> = linkedBasket
+        ? Object.fromEntries(linkedBasket.map((line) => [line.productId, line.qty]))
+        : JSON.parse(sessionStorage.getItem(`stl-cart:${shop.slug}`) ?? "{}");
       const restored: Quantities = {};
       for (const [id, qty] of Object.entries(saved)) {
         const product = productById.get(id);
@@ -202,11 +213,18 @@ export function StoreProvider({
         if (product?.in_stock && value > 0) restored[id] = value;
       }
       setQuantities(restored);
+      if (linkedBasket && Object.keys(restored).length < Object.keys(saved).length) setNotice(copy.linkedItemsMissing);
     } catch {
       // Storage unavailable: start with an empty basket.
     }
-    loaded.current = true;
-  }, [shop.slug, productById]);
+    if (linkedBasket) {
+      // Drop the items from the address so a reload keeps the customer's later changes.
+      const params = new URLSearchParams(window.location.search);
+      params.delete("items");
+      const query = params.toString();
+      window.history.replaceState(null, "", query ? `${window.location.pathname}?${query}` : window.location.pathname);
+    }
+  }, [shop.slug, productById, linkedBasket]);
   useEffect(() => {
     if (!loaded.current) return;
     try {
@@ -272,7 +290,6 @@ export function StoreProvider({
     }
   }, [shop.slug]);
 
-  const [notice, setNotice] = useState("");
   const notify = useCallback((message: string) => setNotice(message), []);
   useEffect(() => {
     if (!notice) return;

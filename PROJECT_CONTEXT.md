@@ -42,6 +42,7 @@ src/app/
     admin-console.tsx           per-source metrics (orders, new/repeat customers, cancel rate, avg confirm time, AOV), computed client-side
     shop-onboarding.tsx         register a shop (created inactive)
     business-operations.tsx     invite owner by email, activate/deactivate shop, commission records + settlement, support tickets
+  api/mcp/route.ts              public read-only MCP endpoint for AI assistants (tools in src/lib/mcp-server.ts)
   privacy/ terms/ refund-policy/   DRAFT legal pages (unreviewed placeholders)
 src/lib/
   copy.ts                       all storefront/status UI strings (English only)
@@ -75,6 +76,8 @@ Key security design:
 ## 5. Customer experience (built)
 
 Mobile-first storefront per shop: search, aisles (categories with icons), derived collections, product cards with photos/out-of-stock overlay, quantity stepper, sticky animated basket bar, bottom nav, stacked basket/checkout sheets (no cart persistence), "same as last time" repeat ordering by phone, checkout (name, mobile, delivery/pickup, address, cash/UPI, notes, **required consent checkbox** for Terms/Privacy), order confirmation with code, order status page with step tracker, "X orders delivered" trust badge (only when ≥5 genuinely delivered), `?src=` attribution kept in `sessionStorage` per shop. Installable PWA with minimal service worker caching only public catalogue reads (never orders/customers/owner/admin).
+
+AI assistants can use the read-only MCP endpoint `/api/mcp` to find shops, search products and get a link that opens a shop with the basket filled in (`?v=basket&items=…`, see `src/lib/basket-link.ts`). Ordering through an assistant is not built. Check an endpoint with `node scripts/check-mcp.mjs <url>`.
 
 ## 6. Design direction
 

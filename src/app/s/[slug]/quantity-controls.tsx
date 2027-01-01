@@ -2,9 +2,7 @@
 
 import { useState } from "react";
 import { Minus, Plus } from "lucide-react";
-
-/** The data has an in-stock flag but no stock counts, so this is the only per-item limit we can enforce. */
-export const MAX_QTY = 99;
+import { MAX_QTY } from "@/lib/basket-link";
 
 /** Outlined Add. Same footprint as QtyStepper (44px tall, full width of its slot) so swapping never shifts layout. */
 export function AddButton({ label, onClick, disabled = false, text = "Add" }: { label: string; onClick: () => void; disabled?: boolean; text?: string }) {

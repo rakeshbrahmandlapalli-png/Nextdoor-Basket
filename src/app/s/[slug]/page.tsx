@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { storefrontName } from "@/lib/store-brand";
 import { notFound } from "next/navigation";
+import { decodeBasket } from "@/lib/basket-link";
 import { createPublicClient } from "@/lib/supabase";
 import { Storefront } from "./storefront";
 
@@ -53,11 +54,12 @@ export default async function ShopPage({
   searchParams,
 }: {
   params: Promise<{ slug: string }>;
-  searchParams: Promise<{ src?: string | string[] }>;
+  searchParams: Promise<{ src?: string | string[]; items?: string | string[] }>;
 }) {
   const { slug } = await params;
-  const { src } = await searchParams;
+  const { src, items } = await searchParams;
   const initialSource = (Array.isArray(src) ? src[0] : src)?.trim() || null;
+  const linkedBasket = decodeBasket(Array.isArray(items) ? items[0] : items);
   const supabase = createPublicClient();
 
   const { data: shop, error: shopError } = await supabase
@@ -96,6 +98,7 @@ export default async function ShopPage({
       categories={categoryResult.data}
       products={productResult.data}
       initialSource={initialSource}
+      linkedBasket={linkedBasket}
       deliveredOrderCount={orderCountResult.error ? 0 : Number(orderCountResult.data ?? 0)}
     />
   );
