@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowRight, ShoppingBasket } from "lucide-react";
+import type { BasketLine } from "@/lib/basket-link";
 import { BasketView, countLine } from "./basket-view";
 import { BottomNav } from "./bottom-nav";
 import { BrowseView } from "./browse-view";
@@ -15,16 +16,18 @@ export function Storefront({
   categories,
   products,
   initialSource,
+  linkedBasket,
   deliveredOrderCount,
 }: {
   shop: Shop;
   categories: Category[];
   products: Product[];
   initialSource: string | null;
+  linkedBasket: BasketLine[] | null;
   deliveredOrderCount: number;
 }) {
   return (
-    <StoreProvider shop={shop} categories={categories} products={products} initialSource={initialSource}>
+    <StoreProvider shop={shop} categories={categories} products={products} initialSource={initialSource} linkedBasket={linkedBasket}>
       <Shell deliveredOrderCount={deliveredOrderCount} />
     </StoreProvider>
   );

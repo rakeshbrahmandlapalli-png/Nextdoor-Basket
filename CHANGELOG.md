@@ -1,5 +1,15 @@
 # Changelog
 
+## MCP server for AI assistants (first version, read-only)
+
+- Added a public MCP endpoint at `/api/mcp` so assistants such as ChatGPT, Claude and Meta Muse can read the catalogue. It has three read-only tools: `find_shops`, `search_products` and `prepare_basket`.
+- `prepare_basket` returns a link that opens the shop's page with the basket filled in. The customer checks out there. No tool places an order, reads customer data or takes payment.
+- Shop links can now carry a basket (`/s/<slug>?v=basket&items=<product id>.<qty>_…`). Items that are unknown or out of stock are left out and the customer is told.
+- Orders that start from an assistant's link are recorded with the source `ai-assistant`.
+- Fixed the saved basket being emptied by a page reload under `next dev` (React runs effects twice there).
+- Added `scripts/check-mcp.mjs`, which checks a running endpoint with the official MCP client.
+- Checked with lint, a type check, a production build, the script above and a phone-sized browser, against a local Postgres and PostgREST with the repo's migrations and seed data. Not checked against the live database or from inside ChatGPT, Claude or Muse.
+
 ## Public landing page
 
 - Replaced the placeholder home page at `/` with a real Nextdoor Basket landing page: hero, how it works, a list of active shops (read from the public `shops` policy), a section for shop owners, and legal links.

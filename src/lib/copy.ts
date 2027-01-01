@@ -10,6 +10,7 @@ export const copy = {
   minimumReached: "Minimum order reached",
   minimumRemaining: (amount: string) => `Add ₹${amount} more to reach the minimum`,
   emptySearch: "No products match your search.",
+  linkedItemsMissing: "Some items from your link are not available, so they were left out.",
   openBasket: "View basket",
   deliveryArea: "Neighbourhood delivery",
   checkout: "Checkout", close: "Close", orderPlaced: "Order placed", orderCode: "Your order code",
