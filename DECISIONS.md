@@ -6,6 +6,12 @@
 - **Signed-in users are restricted too,** because anyone can register an account. Shop staff also lose direct access; no owner screen uses it.
 - **Two migrations,** so the founder console never loses its shop list between the database change and the app release.
 
+## Next.js 16.5.3
+
+- **Latest stable, not the smallest patch.** `16.3.8` and `16.4.1` each leave published advisories open; some affect every version up to `16.4.4`. A later `16.4` release would also clear them, but `16.5` is the current stable line, so it avoids a second update soon. `16.5.3` had no open Next.js advisory in `npm audit` on 1 January 2027. The trade-off is taking two minor versions of framework changes at once.
+- **Turbopack build cache stays off.** The stale-CSS problem was not retested, so `turbopackFileSystemCacheForBuild: false` is kept.
+- **Only Next.js and its lint config were updated.** `npm audit` still reports other packages, mostly build and lint tools; they are left for a separate change.
+
 ## Step 7, 9, 10, 11
 
 - **Service worker caches only public, non-sensitive reads.** It checks
@@ -99,7 +105,7 @@
 
 ## Step 1
 
-- **Framework version:** Next.js `16.3.3`, the patched Active LTS version identified in the official August 2026 security release. It is pinned exactly to prevent unreviewed framework changes.
+- **Framework version:** Next.js `16.3.3`, the patched Active LTS version identified in the official August 2026 security release. It is pinned exactly to prevent unreviewed framework changes. Superseded by `16.5.3`; see "Next.js 16.5.3" above.
 - **Placeholder identity:** the seed uses a clearly labelled placeholder shop at slug `placeholder-manikonda`; no real shop facts are assumed.
 - **Database boundary:** public checkout goes only through security-definer functions. Anonymous users cannot write tables directly and cannot select customer or order data.
 - **Money representation:** the required `numeric` columns are retained. All prices and totals are calculated inside Postgres from catalogue rows.

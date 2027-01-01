@@ -10,4 +10,4 @@ Phase-0 online ordering for independent neighbourhood shops.
 
 Database changes live in `supabase/migrations`. Apply them in filename order, then apply `supabase/seed.sql` for placeholder development data.
 
-Next.js is pinned to `16.3.3` (Active LTS security release dated 25 August 2026).
+Next.js is pinned to `16.5.3`, which fixes the security advisories published against `16.3.3`.
