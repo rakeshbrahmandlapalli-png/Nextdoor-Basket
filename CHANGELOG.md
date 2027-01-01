@@ -1,5 +1,10 @@
 # Changelog
 
+## Next.js security update
+
+- Updated `next` and `eslint-config-next` from `16.3.3` to `16.5.3`, which also brings the image library `sharp` from `0.35.4` to `0.35.6`. This clears every `next` and `sharp` advisory in `npm audit`. No application code changed.
+- Checked with lint and a production build (including type checking). Eleven pages plus the basket and checkout screens matched the `16.3.3` build exactly at 390px wide, using sample data. Not checked: signed-in owner and founder screens, placing an order, or a live Supabase project.
+
 ## Public landing page
 
 - Replaced the placeholder home page at `/` with a real Nextdoor Basket landing page: hero, how it works, a list of active shops (read from the public `shops` policy), a section for shop owners, and legal links.

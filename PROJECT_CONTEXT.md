@@ -11,7 +11,7 @@ Generated 2026-10-18 from the repo `rakeshbrahmandlapalli-png/save_the_locals` (
 
 ## 2. Tech stack
 
-- Next.js **16.3.3** (pinned exactly; App Router, TypeScript), React 19.2, Tailwind CSS 4.1.13, `lucide-react`, `qrcode`.
+- Next.js **16.5.3** (pinned exactly; App Router, TypeScript), React 19.2, Tailwind CSS 4.1.13, `lucide-react`, `qrcode`.
 - Supabase (Postgres 17, Auth, Realtime, Edge Functions): `@supabase/supabase-js` 2.57.4, `@supabase/ssr` 0.7.0.
 - Env vars (`.env.example`): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
 - Fonts: Inter + Fraunces (Google fonts). Scripts: `dev`, `build`, `start`, `lint`.
