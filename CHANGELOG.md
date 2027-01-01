@@ -1,5 +1,12 @@
 # Changelog
 
+## Owner email access
+
+- Visitors and ordinary signed-in users can no longer read `shops.owner_email`. The storefront, order emails and shop registration are unchanged.
+- The founder console now loads its shop list through the founder-only `admin_list_shops()` function.
+- Two migrations, in this order: `20270101083000` before the new app version goes live, `20270101084500` after it.
+- Added `supabase/tests/owner_email_privacy.sql`.
+
 ## Public landing page
 
 - Replaced the placeholder home page at `/` with a real Nextdoor Basket landing page: hero, how it works, a list of active shops (read from the public `shops` policy), a section for shop owners, and legal links.

@@ -1,5 +1,11 @@
 # Decisions
 
+## Owner email access
+
+- **Column grants instead of a separate table.** Row policies cannot hide one column. Moving the address to a private table would also work, but would mean changing registration and the live order-email function. Trade-off: `select *` on `shops` now fails for browser roles, and a new `shops` column stays hidden until a migration grants it.
+- **Signed-in users are restricted too,** because anyone can register an account. Shop staff also lose direct access; no owner screen uses it.
+- **Two migrations,** so the founder console never loses its shop list between the database change and the app release.
+
 ## Step 7, 9, 10, 11
 
 - **Service worker caches only public, non-sensitive reads.** It checks
